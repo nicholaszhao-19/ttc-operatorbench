@@ -8,18 +8,17 @@ search policies, public/hidden verifier accounting, immutable candidate and
 trajectory records, a sandboxed EvalPlus path, paired analysis, and
 hash-verified derived results.
 
-The project is designed as a research-engineering scaffold for test-time compute
-experiments. It emphasizes reproducibility and auditability over headline
-claims.
+The project is a harness for test-time compute experiments. It favours
+reproducibility over headline claims.
 
-## Public Positioning
+## Positioning
 
-This repository is best read as a research-engineering artifact:
+The project is:
 
 > A reproducible harness for evaluating budget-aware verifier-guided
 > code-generation policies.
 
-It is not presented as a state-of-the-art scheduler result. The strongest
+It is not a scheduler result. The strongest
 current evidence is a real-model stopping result plus a negative repair
 confirmation; the adaptive policy also does not dominate the strongest fixed
 baseline in the deterministic control.
@@ -67,7 +66,7 @@ TTC OperatorBench makes those tradeoffs explicit through:
 - baseline and adaptive search policies;
 - success curves and aggregate metrics;
 - decision reports that treat ties, losses, and inconclusive outcomes as
-  first-class results.
+  results in their own right.
 
 ## Implementation
 
@@ -80,7 +79,7 @@ TTC OperatorBench makes those tradeoffs explicit through:
   repair-only, plan-then-code, and local revision.
 - Fixed-sample `monkey_sample_N` policies that draw all N candidates and report
   hidden-test Pass@k coverage without treating oracle coverage as selection.
-- Differential-selection policy: `diffcodegen_select`, a lightweight
+- Differential-selection policy: `diffcodegen_select`, a simple
   DiffCodeGen-style baseline that clusters candidate behavior traces and selects
   the consensus-cluster medoid.
 - Adaptive policies: `operator_bandit`, `bottleneck_controller`, and ablation
@@ -93,7 +92,7 @@ TTC OperatorBench makes those tradeoffs explicit through:
 
 ## Snapshot Result
 
-The committed deterministic toy report is intentionally modest:
+The committed deterministic toy report is modest:
 
 - verdict: `needs_analysis`;
 - decision scope: hidden-test success;
@@ -396,7 +395,7 @@ MPLCONFIGDIR=.uv-cache/matplotlib uv run --python 3.12 python scripts/run_experi
 - Fixed-sample coverage scaling with Pass@k estimates.
 - Baseline policy comparisons under fixed budgets.
 - Adaptive operator selection through `operator_bandit`.
-- Lightweight behavior-clustering selection through `diffcodegen_select`.
+- Behavior-clustering selection through `diffcodegen_select`.
 - Rule-based coverage/selection/stopping routing through `bottleneck_controller`.
 - Budgeted evaluation over tokens, attempts, verifier calls, and time.
 - Reproducible logs and reports for follow-up analysis.
@@ -405,7 +404,7 @@ MPLCONFIGDIR=.uv-cache/matplotlib uv run --python 3.12 python scripts/run_experi
 
 `v0.1-ttc-harness` freezes the stable pre-hidden-tests harness. Work after that
 tag adds the containerized EvalPlus pipeline and two real-model studies. The
-current honest empirical status is:
+current empirical status is:
 
 - Local toy and curated deterministic protocols validate the pipeline, hidden
   grading, budget accounting, and conservative decision logic.

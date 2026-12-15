@@ -14,7 +14,9 @@ controller beats it.
 
 ## Overview
 
-The harness is for studying whether a policy can turn candidate coverage into a better selected answer at lower cost. Given a code task, a model, a verifier and a budget, the harness compares
+The harness is for studying whether a policy can turn candidate coverage into a better selected answer at lower cost.
+
+Given a code task, a model, a verifier and a budget, the harness compares
 search policies that use:
 
 - independent candidate sampling

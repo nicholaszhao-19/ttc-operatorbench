@@ -1,4 +1,4 @@
-"""Import smoke tests for the initial scaffold."""
+"""Import smoke tests."""
 
 from importlib import import_module
 

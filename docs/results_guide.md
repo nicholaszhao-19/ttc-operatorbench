@@ -61,8 +61,8 @@ Spreadsheet-friendly version of `summary.json`.
 
 ### `config_snapshot.yaml`
 
-Copy of the config used for the run. Keep this with results to make later
-comparisons auditable.
+Copy of the config used for the run. Keep this with the results so later
+comparisons can use the same settings.
 
 ### `decision.json`
 

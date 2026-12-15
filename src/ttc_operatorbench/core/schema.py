@@ -1,4 +1,4 @@
-"""Core schemas for auditable operator search traces."""
+"""Core schemas for operator search traces."""
 
 from __future__ import annotations
 
