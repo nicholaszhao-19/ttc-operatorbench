@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "TTC OperatorBench"
+abstract: "An evaluation harness for verifier-guided code generation under fixed test-time compute budgets."
+authors:
+  - family-names: Zhao
+    given-names: Nicholas
+    orcid: "https://orcid.org/0009-0002-0281-2435"
+    affiliation: "Imperial College London"
+repository-code: "https://github.com/nicholaszhao-19/ttc-operatorbench"
+license: Apache-2.0

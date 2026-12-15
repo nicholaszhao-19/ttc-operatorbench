@@ -12,9 +12,9 @@ The harness and two real-model EvalPlus studies are complete. The results
 support an efficient fixed stopping baseline; they do not show that an adaptive
 controller beats it.
 
-## What it measures
+## Overview
 
-Given a code task, a model, a verifier and a budget, the harness compares
+The harness is for studying whether a policy can turn candidate coverage into a better selected answer at lower cost. Given a code task, a model, a verifier and a budget, the harness compares
 search policies that use:
 
 - independent candidate sampling
@@ -73,6 +73,14 @@ every local protocol and the
 [confirmation runbook](docs/experiments/stop_then_escalate_runbook.md) for the
 staged real-model workflow.
 
+## Tests
+
+```bash
+make check
+```
+
+This runs ruff, mypy, the test suite and the result verification. It needs no model downloads or Docker and is what CI runs.
+
 ## Evaluation setup
 
 - Policies only see public task data and public verifier feedback.
@@ -90,10 +98,11 @@ staged real-model workflow.
 ```text
 artifacts/results/  hash-verified derived results
 configs/            experiment and model settings
-docs/               protocols, runbooks and reports
+docs/               protocols, runbooks and reports (see docs/README.md)
 scripts/            generation and grading entry points
 src/                package source
 tests/              unit and integration tests
+Makefile            lint, type, test and result checks
 ```
 
 ## Limitations
@@ -106,6 +115,14 @@ tests/              unit and integration tests
 - No adaptive controller has yet beaten the fixed real-model baseline.
 - CI does not download models or run Docker inference.
 
+## Citation
+
+See [CITATION.cff](CITATION.cff).
+
 ## Contributing and licence
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under Apache-2.0.
+
+## Contact
+
+Nicholas Zhao, Imperial College London. [nickzhao.works@gmail.com](mailto:nickzhao.works@gmail.com) · [ORCID 0009-0002-0281-2435](https://orcid.org/0009-0002-0281-2435) · [nicholaszhao-19.github.io](https://nicholaszhao-19.github.io/)
