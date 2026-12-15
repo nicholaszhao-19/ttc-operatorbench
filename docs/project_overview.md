@@ -4,8 +4,7 @@ TTC OperatorBench is an early-stage research harness for studying whether
 adaptive allocation of test-time compute can improve verifier-guided code
 reasoning under explicit budgets.
 
-The project is intentionally structured as an evaluation machine rather than a
-single benchmark score. It defines tasks, model providers, search policies,
+The project is an evaluation harness rather than a single benchmark score. It defines tasks, model providers, search policies,
 verifiers, metrics, logs, reports, and config-driven protocols so that policy
 comparisons can be inspected after the run.
 
@@ -27,7 +26,7 @@ sampling multiple candidates, repairing errors, revising outputs, or switching
 prompting strategies. A credible evaluation must track not only final success,
 but also the budget spent to get there.
 
-This harness makes those costs auditable through:
+The harness records those costs through:
 
 - attempt-level JSONL logs;
 - public verifier outcomes, selected-answer hidden metrics, and oracle hidden
@@ -60,7 +59,6 @@ This harness makes those costs auditable through:
 ```text
 ttc-operatorbench/
 |-- README.md
-|-- AGENTS.md
 |-- Makefile
 |-- pyproject.toml
 |-- uv.lock

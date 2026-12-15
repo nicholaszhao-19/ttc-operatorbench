@@ -185,6 +185,6 @@ maximum four calls per task. Continue only if:
 ## Claim Boundary
 
 This milestone can establish whether sequential repair is a useful operator in
-this harness. It cannot establish a state-of-the-art adaptive controller, a
+this harness. It cannot show that an adaptive controller beats the fixed baseline, give a
 faithful full S* reproduction, or superiority over DiffCodeGen without matched
 same-model, same-budget comparisons on untouched data.

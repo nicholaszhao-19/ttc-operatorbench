@@ -17,7 +17,7 @@ Status: engineering gate passed; no hidden-test performance claim.
 
 The run directory was
 `outputs/width_depth/evalplus_dev_offset5_w2_d2_seed0_pilot_a4ae07e`.
-Outputs are intentionally gitignored; all claim-level values are recorded below.
+Outputs are gitignored; all claim-level values are recorded below.
 
 ## Public-Only Result
 

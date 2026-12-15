@@ -10,12 +10,12 @@ verification, repair, planning, or revision. The useful research question is
 not only whether more samples increase oracle coverage, but whether a policy can
 turn that coverage into a better selected answer at lower cost.
 
-The current project claim is deliberately narrow:
+The project claim is narrow:
 
 > TTC OperatorBench is a reproducible harness for measuring coverage,
 > selection, and cost in verifier-guided code-generation search.
 
-It does not claim a state-of-the-art adaptive scheduler.
+It does not claim an adaptive scheduler that beats the baselines.
 
 ## Evaluation Principle
 
@@ -36,7 +36,7 @@ The harness includes:
 
 - strict typed schemas for tasks, candidates, grades, trajectories, budgets,
   and attempt logs;
-- greedy, best-of-N, fixed-sample, repair, revision, lightweight differential,
+- greedy, best-of-N, fixed-sample, repair, revision, differential selection,
   and adaptive toy policies;
 - exact token, call, verifier, and latency accounting;
 - immutable candidate pools and public-only width-depth trajectories;
@@ -114,14 +114,3 @@ The next experiment should remain fixed and narrow:
 
 Only after a fixed escalation produces repeatable signal should the project
 learn a bottleneck-aware controller.
-
-## Public Positioning
-
-The strongest accurate portfolio framing is:
-
-> A research-engineering project for code-agent evaluation that combines typed
-> experiment infrastructure, sandboxed execution, provenance, matched-budget
-> comparisons, and honest positive and negative results.
-
-That is a stronger claim than a speculative scheduler win because it is already
-supported by inspectable code and data.

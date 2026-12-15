@@ -69,7 +69,7 @@ Configured policies include:
 - `operator_bandit_unit_cost`
 - `fixed_operator_order`
 
-The `diffcodegen_select` policy is a lightweight differential-selection baseline:
+The `diffcodegen_select` policy is a simple differential-selection baseline:
 it generates a candidate set, executes candidates on deterministic probe inputs,
 clusters behavior traces, and selects the consensus-cluster medoid. It is not a
 full coverage-guided DiffCodeGen reproduction.

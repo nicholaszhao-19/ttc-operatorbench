@@ -8,18 +8,17 @@ search policies, public/hidden verifier accounting, immutable candidate and
 trajectory records, a sandboxed EvalPlus path, paired analysis, and
 hash-verified derived results.
 
-The project is designed as a research-engineering scaffold for test-time compute
-experiments. It emphasizes reproducibility and auditability over headline
-claims.
+The project is a harness for test-time compute experiments. It favours
+reproducibility over headline claims.
 
-## Public Positioning
+## Positioning
 
-This repository is best read as a research-engineering artifact:
+The project is:
 
 > A reproducible harness for evaluating budget-aware verifier-guided
 > code-generation policies.
 
-It is not presented as a state-of-the-art scheduler result. The strongest
+It is not a scheduler result. The strongest
 current evidence is a real-model stopping result plus a negative repair
 confirmation; the adaptive policy also does not dominate the strongest fixed
 baseline in the deterministic control.
@@ -28,7 +27,7 @@ Recent validity repairs make this positioning stricter: policies receive a task
 view with hidden data removed, batch selectors are charged their terminal
 decision cost, hidden metrics grade the selected answer, and a fixed-sample
 baseline reports Pass@k separately from selection. See
-[the validity note](docs/validity_fixes.md).
+[the validity note](validity_fixes.md).
 
 ```mermaid
 flowchart LR
@@ -67,7 +66,7 @@ TTC OperatorBench makes those tradeoffs explicit through:
 - baseline and adaptive search policies;
 - success curves and aggregate metrics;
 - decision reports that treat ties, losses, and inconclusive outcomes as
-  first-class results.
+  results in their own right.
 
 ## Implementation
 
@@ -80,7 +79,7 @@ TTC OperatorBench makes those tradeoffs explicit through:
   repair-only, plan-then-code, and local revision.
 - Fixed-sample `monkey_sample_N` policies that draw all N candidates and report
   hidden-test Pass@k coverage without treating oracle coverage as selection.
-- Differential-selection policy: `diffcodegen_select`, a lightweight
+- Differential-selection policy: `diffcodegen_select`, a simple
   DiffCodeGen-style baseline that clusters candidate behavior traces and selects
   the consensus-cluster medoid.
 - Adaptive policies: `operator_bandit`, `bottleneck_controller`, and ablation
@@ -93,7 +92,7 @@ TTC OperatorBench makes those tradeoffs explicit through:
 
 ## Snapshot Result
 
-The committed deterministic toy report is intentionally modest:
+The committed deterministic toy report is modest:
 
 - verdict: `needs_analysis`;
 - decision scope: hidden-test success;
@@ -101,8 +100,8 @@ The committed deterministic toy report is intentionally modest:
 - adaptive `operator_bandit`: solves the same tasks at those budgets but uses
   more tokens in the deterministic control.
 
-See [the static demo result](docs/results/demo_report.md) and
-[the research memo](docs/research_memo.md) for the public interpretation.
+See [the static demo result](results/demo_report.md) and
+[the research memo](research_memo.md) for the public interpretation.
 
 ## Real-Model Width-Depth Result
 
@@ -115,7 +114,7 @@ fewer calls but 8,637 more generation tokens because repair prompts were longer.
 
 This is a negative confirmation result: `8x2` is not promoted, `16x1` remains
 the fixed baseline to beat, and the controller gate is not met. See
-[the full confirmation report](docs/results/stop_then_escalate_confirmation.md).
+[the full confirmation report](results/stop_then_escalate_confirmation.md).
 
 ## Quickstart
 
@@ -165,7 +164,6 @@ only for local-model runs. The repo uses `pyproject.toml` and `uv.lock`; it does
 
 ```text
 .
-|-- AGENTS.md
 |-- Makefile
 |-- README.md
 |-- artifacts/results/     # Compact, hash-verified derived evidence.
@@ -369,19 +367,19 @@ Config-driven runs write:
 
 See:
 
-- [Reproducibility guide](docs/reproducibility.md)
-- [Experiment design](docs/experiment_design.md)
-- [EvalPlus selection-regret preregistration](docs/experiments/evalplus_selection_regret.md)
-- [EvalPlus selection-regret runbook](docs/experiments/evalplus_selection_runbook.md)
-- [Stop-then-escalate preregistration](docs/experiments/stop_then_escalate.md)
-- [Stop-then-escalate reproduction runbook](docs/experiments/stop_then_escalate_runbook.md)
-- [Stop-then-escalate engineering pilot](docs/results/stop_then_escalate_pilot.md)
-- [Stop-then-escalate development comparison](docs/results/stop_then_escalate_development.md)
-- [Locked EvalPlus coverage/selection result](docs/results/evalplus_selection_regret_locked.md)
-- [Results guide](docs/results_guide.md)
-- [Research memo](docs/research_memo.md)
-- [Demo result](docs/results/demo_report.md)
-- [Hash-verified result bundle](artifacts/results/stop_then_escalate_v1/README.md)
+- [Reproducibility guide](reproducibility.md)
+- [Experiment design](experiment_design.md)
+- [EvalPlus selection-regret preregistration](experiments/evalplus_selection_regret.md)
+- [EvalPlus selection-regret runbook](experiments/evalplus_selection_runbook.md)
+- [Stop-then-escalate preregistration](experiments/stop_then_escalate.md)
+- [Stop-then-escalate reproduction runbook](experiments/stop_then_escalate_runbook.md)
+- [Stop-then-escalate engineering pilot](results/stop_then_escalate_pilot.md)
+- [Stop-then-escalate development comparison](results/stop_then_escalate_development.md)
+- [Locked EvalPlus coverage/selection result](results/evalplus_selection_regret_locked.md)
+- [Results guide](results_guide.md)
+- [Research memo](research_memo.md)
+- [Demo result](results/demo_report.md)
+- [Hash-verified result bundle](../artifacts/results/stop_then_escalate_v1/README.md)
 
 If Matplotlib cannot write to its default cache directory, use a repo-local
 cache:
@@ -397,7 +395,7 @@ MPLCONFIGDIR=.uv-cache/matplotlib uv run --python 3.12 python scripts/run_experi
 - Fixed-sample coverage scaling with Pass@k estimates.
 - Baseline policy comparisons under fixed budgets.
 - Adaptive operator selection through `operator_bandit`.
-- Lightweight behavior-clustering selection through `diffcodegen_select`.
+- Behavior-clustering selection through `diffcodegen_select`.
 - Rule-based coverage/selection/stopping routing through `bottleneck_controller`.
 - Budgeted evaluation over tokens, attempts, verifier calls, and time.
 - Reproducible logs and reports for follow-up analysis.
@@ -406,7 +404,7 @@ MPLCONFIGDIR=.uv-cache/matplotlib uv run --python 3.12 python scripts/run_experi
 
 `v0.1-ttc-harness` freezes the stable pre-hidden-tests harness. Work after that
 tag adds the containerized EvalPlus pipeline and two real-model studies. The
-current honest empirical status is:
+current empirical status is:
 
 - Local toy and curated deterministic protocols validate the pipeline, hidden
   grading, budget accounting, and conservative decision logic.

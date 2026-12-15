@@ -126,7 +126,7 @@ class _SelectionLedger:
 class DifferentialSelectionPolicy:
     """DiffCodeGen-style behavior-clustering candidate selector.
 
-    This is a lightweight baseline, not a full DiffCodeGen reproduction: it uses
+    This is a simple baseline, not a full DiffCodeGen reproduction: it uses
     deterministic probe calls derived from visible task call shapes instead of a
     coverage-guided fuzzer.
     """
