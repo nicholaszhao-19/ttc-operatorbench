@@ -60,7 +60,6 @@ This harness makes those costs auditable through:
 ```text
 ttc-operatorbench/
 |-- README.md
-|-- AGENTS.md
 |-- Makefile
 |-- pyproject.toml
 |-- uv.lock

@@ -165,7 +165,6 @@ only for local-model runs. The repo uses `pyproject.toml` and `uv.lock`; it does
 
 ```text
 .
-|-- AGENTS.md
 |-- Makefile
 |-- README.md
 |-- artifacts/results/     # Compact, hash-verified derived evidence.
